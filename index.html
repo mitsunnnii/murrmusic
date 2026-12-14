@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>murr.fm — музыка твоей атмосферы</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<div class="background-glow"></div>
+	<div id="effects" class="effects"></div>
+
+	<div class="site">
+		<header class="header">
+			<a class="logo" href="#">✦ murr<span>.fm</span></a>
+			<span class="header-note">YOUR WORD. YOUR SOUNDTRACK.</span>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="intro">
+					<div class="eyebrow">✦ ТВОЯ АТМОСФЕРА ОЖИВАЕТ</div>
+					<h1>Как звучит <em>твоё</em> настроение?</h1>
+					<p class="lead">
+						Введи слово, настроение, животное, погоду или
+						эстетику. Музыка, цвета и настроение Нокса
+						изменятся вместе с ней.
+					</p>
+
+					<form id="search-form" class="search-form">
+						<input
+							id="query"
+							type="text"
+							placeholder="Какое у тебя сегодня настроение?"
+							maxlength="100"
+							required
+						>
+						<button id="search-button" type="submit">
+							Поймать вайб ✦
+						</button>
+					</form>
+
+					<p class="suggestion-label">Попробуй написать:</p>
+					<div class="suggestions">
+						<button data-query="дождь">Дождь</button>
+						<button data-query="новый год">Новый год</button>
+						<button data-query="лиса">Лиса</button>
+						<button data-query="космос">Космос</button>
+						<button data-query="счастье">Счастье</button>
+						<button data-query="dark academia">Dark academia</button>
+					</div>
+				</div>
+
+				<div class="companion-wrap">
+					<div class="speech">
+						<span class="speech-name">НОКС ГОВОРИТ</span>
+						<p id="cat-speech">
+							Мур! Напиши слово, а я помогу найти его звучание.
+						</p>
+					</div>
+
+					<button
+						id="cat"
+						class="cat"
+						type="button"
+						data-mood="dreamy"
+						aria-label="Погладить котика Нокса"
+					>
+						<span class="cat-tail"></span>
+						<span class="cat-body"></span>
+						<span class="cat-ear cat-ear-left"></span>
+						<span class="cat-ear cat-ear-right"></span>
+						<span class="cat-face">
+							<span class="cat-eye cat-eye-left"></span>
+							<span class="cat-eye cat-eye-right"></span>
+							<span class="cat-nose"></span>
+							<span class="cat-mouth"></span>
+							<span class="cat-whiskers cat-whiskers-left"></span>
+							<span class="cat-whiskers cat-whiskers-right"></span>
+						</span>
+					</button>
+
+					<span class="cat-tip">
+						Нажми на Нокса, чтобы погладить ♡
+					</span>
+				</div>
+			</section>
+
+			<section class="player-card">
+				<div class="section-top">
+					<div>
+						<span class="kicker">✦ ТВОЙ САУНДТРЕК</span>
+						<h2 id="atmosphere-name">Тёплые мысли</h2>
+					</div>
+					<span class="mood-pill" id="mood-pill">уют</span>
+				</div>
+
+				<div class="now-playing">
+					<div class="cover-wrap">
+						<img id="cover" class="cover"
+								 alt="Обложка трека" hidden>
+						<span id="cover-placeholder"
+									class="cover-placeholder">♫</span>
+					</div>
+					<div class="track-details">
+						<p class="track-label">СЕЙЧАС ИГРАЕТ</p>
+						<h3 id="track-title">
+							Твоя музыка появится здесь
+						</h3>
+						<p id="track-artist">
+							Введи слово, чтобы начать поиск
+						</p>
+					</div>
+				</div>
+
+				<audio id="audio" preload="none"></audio>
+
+				<div class="timeline">
+					<span id="current-time">0:00</span>
+					<input id="progress" type="range"
+								 min="0" max="100" value="0"
+								 aria-label="Перемотка трека">
+					<span id="total-time">0:00</span>
+				</div>
+
+				<div class="controls">
+					<div class="volume-control">
+						♪
+						<input id="volume" type="range"
+									 min="0" max="100" value="75"
+									 aria-label="Громкость">
+					</div>
+
+					<div class="transport">
+						<button id="previous" disabled>⏮</button>
+						<button id="play" class="play-button" disabled>▶</button>
+						<button id="next" disabled>⏭</button>
+					</div>
+
+					<span class="source-label">music · Audius</span>
+				</div>
+
+				<p id="status" class="status">
+					Готово к путешествию по атмосферам.
+				</p>
+
+				<div class="results-heading">
+					<h3>Подобрано для тебя</h3>
+					<span id="result-count">0 треков</span>
+				</div>
+
+				<div id="tracks" class="tracks">
+					<p class="empty-list">
+						Здесь появятся песни, подходящие твоему слову.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			murr.fm · маленький мир, в котором слова
+			становятся музыкой
+		</footer>
+	</div>
+</body>
+</html>
